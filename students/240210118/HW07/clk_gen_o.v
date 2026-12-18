@@ -1,15 +1,13 @@
 `timescale 1ns / 1ps
 
-// 作业七：用作业三的 clk_gen 产生时钟，驱动两个 LED 一快一慢闪烁
-// 快闪：每 5 个时钟翻转一次；慢闪：每 50 个时钟翻转一次，正好 10 倍关系
 module led_blink(led_fast, led_slow);
-output led_fast, led_slow;      // 两个 LED 输出
+output led_fast, led_slow;
 reg led_fast, led_slow;
-reg [3:0] cnt_fast;             // 快闪计数器
-reg [5:0] cnt_slow;             // 慢闪计数器
-wire clk;                       // 内部时钟
+reg [3:0] cnt_fast;
+reg [5:0] cnt_slow;
+wire clk;
 
-clk_gen u_clk(clk);             // 作业三的时钟模块，周期 20ns
+clk_gen u_clk(clk);
 
 initial
 begin
@@ -19,7 +17,6 @@ begin
     led_slow = 1'b0;
 end
 
-// 数够 5 个时钟，快闪 LED 翻转一次，周期 200ns
 always @(posedge clk)
 begin
     if(cnt_fast == 4'd4)
@@ -31,7 +28,6 @@ begin
         cnt_fast <= cnt_fast + 4'd1;
 end
 
-// 数够 50 个时钟，慢闪 LED 翻转一次，周期 2000ns
 always @(posedge clk)
 begin
     if(cnt_slow == 6'd49)
@@ -44,13 +40,12 @@ begin
 end
 endmodule
 
-// 作业三的时钟模块，原样引入
 module clk_gen(clk);
 output clk;
 reg clk;
 initial
 begin
     clk = 0;
-    forever #10 clk = ~clk;     // 周期 20ns，高低电平各 10ns
+    forever #10 clk = ~clk;
 end
 endmodule
