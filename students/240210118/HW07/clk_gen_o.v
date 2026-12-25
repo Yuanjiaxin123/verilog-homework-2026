@@ -1,39 +1,19 @@
-`timescale 1ns / 1ps
+`timescale 1ns/1ns
 
-module clk_gen_o(clk, clk_1hz, clk_2hz);
-input clk;
-output clk_1hz, clk_2hz;
-reg clk_1hz, clk_2hz;
-reg [7:0] cnt_1hz;
-reg [6:0] cnt_2hz;
+module clk_gen_o(zkb, zq, clk);
+	input [7:0] zkb;
+	input [7:0] zq;
+	output clk;
+	reg clk;
+	parameter DIV = 1;
 
-initial
-begin
-    cnt_1hz = 8'd0;
-    cnt_2hz = 7'd0;
-    clk_1hz = 1'b0;
-    clk_2hz = 1'b0;
-end
-
-always @(posedge clk)
-begin
-    if(cnt_1hz == 8'd249)
-    begin
-        cnt_1hz <= 8'd0;
-        clk_1hz <= ~clk_1hz;
-    end
-    else
-        cnt_1hz <= cnt_1hz + 1'b1;
-end
-
-always @(posedge clk)
-begin
-    if(cnt_2hz == 7'd124)
-    begin
-        cnt_2hz <= 7'd0;
-        clk_2hz <= ~clk_2hz;
-    end
-    else
-        cnt_2hz <= cnt_2hz + 1'b1;
-end
+	initial
+	begin
+		clk = 1'b0;
+		forever
+		begin
+			#(((zq*(100-zkb))/100) * DIV) clk = 1'b1;
+			#(((zq*zkb)/100) * DIV) clk = 1'b0;
+		end
+	end
 endmodule
